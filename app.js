@@ -1,6 +1,6 @@
 const FEATURED_LINKS = {
-  toolUrl: "",
-  tutorialUrl: ""
+  toolUrl: "https://drive.google.com/file/d/1umszJDGb9N9osceSymzy62WmWZL3cuiC/view?usp=drivesdk",
+  tutorialUrl: "https://youtu.be/ujmKYgOe3CY"
 };
 
 const REPOSITORIES = [
