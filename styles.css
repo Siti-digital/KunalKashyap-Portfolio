@@ -91,7 +91,7 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -107,7 +107,7 @@ button {
 }
 
 .header-inner {
-  height: 64px;
+  height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -186,13 +186,13 @@ button {
 
 /* Hero */
 .hero {
-  padding: 64px 24px 48px;
+  padding: 26px 24px 22px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 48px;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
   align-items: center;
 }
 
@@ -200,11 +200,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-muted);
   box-shadow: var(--shadow-sm);
@@ -218,27 +218,27 @@ button {
 }
 
 .hero-title {
-  margin: 18px 0 12px;
-  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  margin: 10px 0 8px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .hero-summary {
-  margin: 0 0 24px;
-  font-size: 1.0625rem;
+  margin: 0 0 14px;
+  font-size: 1rem;
   color: var(--text-muted);
   max-width: 56ch;
 }
 
 .venture-callout {
-  padding: 16px 18px;
+  padding: 12px 16px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .venture-label {
@@ -282,7 +282,7 @@ button {
 .hero-contact-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .contact-pill {
@@ -334,19 +334,21 @@ button {
 /* Portrait */
 .hero-portrait-card {
   margin: 0;
-  padding: 12px;
-  border-radius: 16px;
+  width: 245px;
+  max-width: 100%;
+  padding: 9px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
 .portrait-frame {
-  border-radius: 10px;
+  border-radius: 9px;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--border);
-  aspect-ratio: 4 / 4.3;
+  aspect-ratio: 4 / 4.15;
 }
 
 .portrait-frame img {
@@ -361,8 +363,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 4px 2px;
-  font-size: 0.82rem;
+  padding: 8px 4px 2px;
+  font-size: 0.78rem;
   font-weight: 500;
 }
 
@@ -375,8 +377,12 @@ button {
 
 /* Sections */
 .section {
-  padding: 48px 24px;
+  padding: 32px 24px;
   border-top: 1px solid var(--border);
+}
+
+#featured.section {
+  padding: 20px 24px 26px;
 }
 
 .section-header {
@@ -384,8 +390,8 @@ button {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 28px;
+  gap: 10px 20px;
+  margin-bottom: 16px;
 }
 
 .section-kicker {
@@ -414,7 +420,7 @@ button {
 .featured-spotlight-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .featured-spotlight-btn {
@@ -423,7 +429,7 @@ button {
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  padding: 22px 24px;
+  padding: 16px 20px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -496,7 +502,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
