@@ -9,6 +9,8 @@
   --border-strong: #cfcbc2;
   --accent: #182b49;
   --accent-soft: #eef2f7;
+  --spotlight-hover-bg: #dbe6f6;
+  --spotlight-hover-shadow: 0 12px 28px rgba(24, 43, 73, 0.14);
   --private-bg: #f6f3ea;
   --private-text: #7a5d1f;
   --private-border: #e5dcc3;
@@ -34,6 +36,8 @@
   --border-strong: #373b42;
   --accent: #90b4f2;
   --accent-soft: #1b2433;
+  --spotlight-hover-bg: #243652;
+  --spotlight-hover-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(144, 180, 242, 0.25);
   --private-bg: #262116;
   --private-text: #e0bd70;
   --private-border: #403520;
@@ -431,8 +435,8 @@ button {
 .featured-spotlight-btn:hover,
 .featured-spotlight-btn:focus-visible {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: var(--shadow-md);
+  background: var(--spotlight-hover-bg);
+  box-shadow: var(--spotlight-hover-shadow);
   transform: translateY(-2px);
   outline: none;
 }
@@ -506,8 +510,9 @@ button {
 .featured-tutorial-btn:hover,
 .featured-tutorial-btn:focus-visible {
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--spotlight-hover-bg);
   color: var(--accent);
+  box-shadow: var(--shadow-sm);
   outline: none;
 }
 
