@@ -1,3 +1,8 @@
+const FEATURED_LINKS = {
+  toolUrl: "",
+  tutorialUrl: ""
+};
+
 const REPOSITORIES = [
   {
     name: "Campus2Job",
@@ -431,9 +436,39 @@ function setupThemeToggle() {
   });
 }
 
+function setupFeaturedLinks() {
+  const toolLink = document.getElementById("featured-tool-link");
+  const tutorialLink = document.getElementById("featured-tutorial-link");
+  const statusEl = document.getElementById("featured-link-status");
+
+  const wireLink = (el, url, label) => {
+    if (!el) return;
+    if (url) {
+      el.setAttribute("href", url);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+      return;
+    }
+
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (statusEl) {
+        statusEl.textContent = `${label} link will be added shortly.`;
+        setTimeout(() => {
+          statusEl.textContent = "";
+        }, 2500);
+      }
+    });
+  };
+
+  wireLink(toolLink, FEATURED_LINKS.toolUrl, "Linkedin Scraper Agentic AI");
+  wireLink(tutorialLink, FEATURED_LINKS.tutorialUrl, "Tutorial");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
   setupThemeToggle();
+  setupFeaturedLinks();
   setupCopyButtons();
   updateCounts();
   renderFeaturedBuilds();
