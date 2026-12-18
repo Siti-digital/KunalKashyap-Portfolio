@@ -1,25 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kunal Kashyap — Founder & CEO of Campus2Job</title>
   <meta name="description" content="Portfolio of Kunal Kashyap — Founder & CEO of Campus2Job, IIT Gandhinagar student, and builder of agentic AI, machine learning, and hardware-software systems." />
   <meta property="og:title" content="Kunal Kashyap — Portfolio" />
-  <meta property="og:description" content="Founder & CEO of Campus2Job (www.campus2job.com). Selected builds and GitHub repositories." />
+  <meta property="og:description" content="Founder & CEO of Campus2Job (www.campus2job.com). Intelligence Analyst Workstation portfolio." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Ambient Intelligence Network Canvas & Tactical Grid -->
+  <canvas id="analyst-bg-canvas" aria-hidden="true"></canvas>
+  <div class="tactical-grid-overlay" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Kunal Kashyap Home">
-        <span class="brand-mark">KK</span>
-        <span class="brand-name">Kunal Kashyap</span>
-      </a>
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="Kunal Kashyap Home">
+          <span class="brand-mark">KK</span>
+          <span class="brand-name">Kunal Kashyap</span>
+        </a>
+        <span class="telemetry-chip" aria-hidden="true">
+          <span class="telemetry-dot"></span>
+          <span>NODE // 23.21°N 72.63°E</span>
+        </span>
+      </div>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#featured">Featured</a>
         <a href="#about">About</a>
@@ -27,10 +37,10 @@
         <a href="#repositories">Repositories</a>
         <a href="#contact">Contact</a>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -46,22 +56,22 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="main-layer">
     <!-- Hero -->
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="role-badge">
             <span class="dot" aria-hidden="true"></span>
-            <span>Founder &amp; CEO of Campus2Job</span>
+            <span>STATUS: ACTIVE // Founder &amp; CEO of Campus2Job</span>
           </div>
           <h1 class="hero-title">Kunal Kashyap</h1>
           <p class="hero-summary">
             Builder and student at IIT Gandhinagar creating practical software across agentic AI workflows, machine learning pipelines, and real-time hardware–software interfaces.
           </p>
 
-          <div class="venture-callout">
-            <div class="venture-label">Current Venture</div>
+          <div class="venture-callout bracket-box">
+            <div class="venture-label">ACTIVE VENTURE // DIRECTIVE</div>
             <div class="venture-row">
               <span class="venture-title">Founder &amp; CEO of Campus2Job</span>
               <span class="venture-visit">
@@ -129,7 +139,11 @@
           </div>
         </div>
 
-        <figure class="hero-portrait-card">
+        <figure class="hero-portrait-card bracket-box">
+          <div class="dossier-bar">
+            <span>SUBJECT // KK-01</span>
+            <span class="dossier-status">VERIFIED</span>
+          </div>
           <div class="portrait-frame">
             <img
               src="assets/kunal-kashyap.jpg"
@@ -151,13 +165,13 @@
     <section id="featured" class="section container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">01 / Spotlight</span>
+          <span class="section-kicker">01 // SPOTLIGHT DEPLOYMENT</span>
           <h2 class="section-title">Featured</h2>
         </div>
       </div>
 
       <div class="featured-spotlight-stack">
-        <a id="featured-tool-link" href="#featured" class="featured-spotlight-btn">
+        <a id="featured-tool-link" href="#featured" class="featured-spotlight-btn bracket-box">
           <div class="spotlight-copy">
             <div class="spotlight-title">Linkedin Scraper Agentic AI</div>
             <p class="spotlight-subtitle">A data scraping tool from Linkedin built for CDS Team, IIT Gandhinagar.</p>
@@ -186,7 +200,7 @@
     <section id="about" class="section container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">02 / About</span>
+          <span class="section-kicker">02 // SYSTEMS DOSSIER</span>
           <h2 class="section-title">What I Build</h2>
         </div>
       </div>
@@ -200,15 +214,18 @@
           </p>
         </div>
         <div class="pillars-grid">
-          <div class="pillar-card">
+          <div class="pillar-card bracket-box">
+            <div class="pillar-code">SYS-01</div>
             <div class="pillar-title">Product &amp; Agentic AI</div>
             <p>Full-stack talent platforms and autonomous desktop agents that automate recruiting workflows and internal team operations.</p>
           </div>
-          <div class="pillar-card">
+          <div class="pillar-card bracket-box">
+            <div class="pillar-code">SYS-02</div>
             <div class="pillar-title">ML &amp; Stress Testing</div>
             <p>End-to-end predictive pipelines for loan default macro stress testing, dynamic urban rent forecasting, and student dropout modeling.</p>
           </div>
-          <div class="pillar-card">
+          <div class="pillar-card bracket-box">
+            <div class="pillar-code">SYS-03</div>
             <div class="pillar-title">Hardware–Software Bridges</div>
             <p>Real-time sEMG signal filtering and calibration streaming over UDP from wearable BioRadio sensors into interactive 3D Unity environments.</p>
           </div>
@@ -220,7 +237,7 @@
     <section id="builds" class="section container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">03 / Selected Builds</span>
+          <span class="section-kicker">03 // DEPLOYED SYSTEMS</span>
           <h2 class="section-title">Featured Projects</h2>
         </div>
         <p class="section-note">
@@ -234,7 +251,7 @@
     <section id="repositories" class="section container">
       <div class="section-header">
         <div>
-          <span class="section-kicker">04 / GitHub Archive</span>
+          <span class="section-kicker">04 // REPOSITORY INDEX</span>
           <h2 class="section-title">Repositories</h2>
         </div>
         <p class="section-note">
@@ -256,7 +273,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="repo-search" type="search" placeholder="Filter by name, stack, or topic..." autocomplete="off" />
+          <input id="repo-search" type="search" placeholder="Query repository name or stack..." autocomplete="off" />
         </label>
       </div>
 
@@ -265,9 +282,9 @@
 
     <!-- Contact -->
     <section id="contact" class="section container">
-      <div class="contact-card">
+      <div class="contact-card bracket-box">
         <div class="contact-card-intro">
-          <span class="section-kicker">05 / Contact</span>
+          <span class="section-kicker">05 // DIRECT CHANNELS</span>
           <h2 class="section-title">Get in Touch</h2>
           <p class="contact-subtitle">
             <strong>Founder &amp; CEO of Campus2Job</strong> &middot;
@@ -324,11 +341,13 @@
     </section>
   </main>
 
-  <footer class="site-footer container">
+  <footer class="site-footer container main-layer">
     <div class="footer-inner">
       <span>&copy; <span id="year">2026</span> Kunal Kashyap</span>
       <span class="footer-sep">&middot;</span>
       <span>Founder &amp; CEO of Campus2Job (<a href="https://www.campus2job.com" target="_blank" rel="noopener noreferrer">www.campus2job.com</a>)</span>
+      <span class="footer-sep">&middot;</span>
+      <span class="mono-muted">WORKSTATION // NEWUI</span>
     </div>
   </footer>
 

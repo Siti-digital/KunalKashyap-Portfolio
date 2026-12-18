@@ -282,9 +282,9 @@ function renderRepoLink(repo) {
 
 function renderVisibilityBadge(repo) {
   if (repo.isPrivate) {
-    return `<span class="badge badge--private">${LOCK_ICON} Private</span>`;
+    return `<span class="badge badge--private">${LOCK_ICON} PRIVATE</span>`;
   }
-  return `<span class="badge badge--public">Public</span>`;
+  return `<span class="badge badge--public">PUBLIC</span>`;
 }
 
 function renderFeaturedBuilds() {
@@ -294,7 +294,7 @@ function renderFeaturedBuilds() {
   container.innerHTML = featured
     .map(
       (repo) => `
-      <article class="build-card">
+      <article class="build-card bracket-box">
         <div>
           <div class="build-top">
             <h3 class="build-title">${repo.displayName}</h3>
@@ -361,7 +361,7 @@ function renderRepositoryList() {
             <span class="repo-row-name">${repo.name}</span>
             ${renderVisibilityBadge(repo)}
             ${repo.language ? `<span class="badge badge--lang">${repo.language}</span>` : ""}
-            ${repo.isFork ? `<span class="badge badge--lang">Fork</span>` : ""}
+            ${repo.isFork ? `<span class="badge badge--lang">FORK</span>` : ""}
           </div>
           <p class="repo-row-desc">${repo.description}</p>
           ${renderRepoLink(repo)}
@@ -421,21 +421,6 @@ function setupCopyButtons() {
   });
 }
 
-function setupThemeToggle() {
-  const root = document.documentElement;
-  const saved = localStorage.getItem("kk-theme");
-  if (saved === "light" || saved === "dark") {
-    root.setAttribute("data-theme", saved);
-  }
-
-  const toggle = document.getElementById("theme-toggle");
-  toggle.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("kk-theme", next);
-  });
-}
-
 function setupFeaturedLinks() {
   const toolLink = document.getElementById("featured-tool-link");
   const tutorialLink = document.getElementById("featured-tutorial-link");
@@ -453,7 +438,7 @@ function setupFeaturedLinks() {
     el.addEventListener("click", (event) => {
       event.preventDefault();
       if (statusEl) {
-        statusEl.textContent = `${label} link will be added shortly.`;
+        statusEl.textContent = `// ${label} link pending assignment`;
         setTimeout(() => {
           statusEl.textContent = "";
         }, 2500);
@@ -465,9 +450,132 @@ function setupFeaturedLinks() {
   wireLink(tutorialLink, FEATURED_LINKS.tutorialUrl, "Tutorial");
 }
 
+function setupThemeToggle() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem("kk-theme-v2");
+  if (saved === "light" || saved === "dark") {
+    root.setAttribute("data-theme", saved);
+  }
+
+  const toggle = document.getElementById("theme-toggle");
+  toggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("kk-theme-v2", next);
+  });
+}
+
+function initAnalystCanvas() {
+  const canvas = document.getElementById("analyst-bg-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pointer = { x: -9999, y: -9999 };
+  const nodes = [];
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const targetCount = Math.min(64, Math.max(28, Math.floor((width * height) / 24000)));
+    while (nodes.length < targetCount) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: Math.random() < 0.2 ? 2.2 : 1.4,
+        accent: Math.random() < 0.32
+      });
+    }
+    if (nodes.length > targetCount) {
+      nodes.length = targetCount;
+    }
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const lineRgb = isLight ? "2, 132, 199" : "56, 189, 248";
+    const nodeBase = isLight ? "rgba(71, 85, 105, 0.35)" : "rgba(148, 163, 184, 0.38)";
+    const nodeAccent = isLight ? "rgba(2, 132, 199, 0.55)" : "rgba(56, 189, 248, 0.65)";
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (!prefersReduced) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > width) n.vx *= -1;
+        if (n.y < 0 || n.y > height) n.vy *= -1;
+      }
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dx = n.x - m.x;
+        const dy = n.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 135) {
+          const alpha = (1 - dist / 135) * (isLight ? 0.14 : 0.18);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+        }
+      }
+
+      const pdx = n.x - pointer.x;
+      const pdy = n.y - pointer.y;
+      const pDist = Math.hypot(pdx, pdy);
+      if (pDist < 175) {
+        const alpha = (1 - pDist / 175) * (isLight ? 0.25 : 0.34);
+        ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(n.x, n.y);
+        ctx.lineTo(pointer.x, pointer.y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = n.accent ? nodeAccent : nodeBase;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!prefersReduced) {
+      requestAnimationFrame(drawFrame);
+    }
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+  });
+  window.addEventListener("mouseleave", () => {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
+
+  resize();
+  drawFrame();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
   setupThemeToggle();
+  initAnalystCanvas();
   setupFeaturedLinks();
   setupCopyButtons();
   updateCounts();
